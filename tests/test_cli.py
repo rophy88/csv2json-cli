@@ -25,6 +25,12 @@ class ConvertCsvTests(unittest.TestCase):
             source.write_text('name,score\n', encoding='utf-8')
             self.assertEqual(convert_csv(source), [])
 
+    def test_empty_values_are_preserved(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / 'rows.csv'
+            source.write_text('name,note\nAda,\n', encoding='utf-8')
+            self.assertEqual(convert_csv(source), [{'name': 'Ada', 'note': ''}])
+
     def test_missing_header_raises(self):
         with tempfile.TemporaryDirectory() as tmp:
             source = Path(tmp) / 'empty.csv'
